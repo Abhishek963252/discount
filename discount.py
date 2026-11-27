@@ -16,12 +16,16 @@ def calculate_discount():
         discount_rate = 0.15
 
     discount_amount = amount * discount_rate
-    final_amount = amount - discount_amount
+    discounted_price = amount - discount_amount
+    gst_amount = discounted_price * 0.05
+    final_amount = discounted_price + gst_amount
 
     print("\n--- Bill Summary ---")
-    print(f"Purchase Amount : Rs. {amount:.2f}")
-    print(f"Discount ({int(discount_rate * 100)}%)  : Rs. {discount_amount:.2f}")
-    print(f"Final Amount    : Rs. {final_amount:.2f}")
+    print(f"Purchase Amount  : Rs. {amount:.2f}")
+    print(f"Discount ({int(discount_rate * 100)}%)   : Rs. {discount_amount:.2f}")
+    print(f"Discounted Price : Rs. {discounted_price:.2f}")
+    print(f"GST (5%)         : Rs. {gst_amount:.2f}")
+    print(f"Final Amount     : Rs. {final_amount:.2f}")
 
 if __name__ == "__main__":
     calculate_discount()
